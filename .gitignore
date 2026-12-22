@@ -1,0 +1,26 @@
+# Downloaded tools and targets (android/setup.sh and fuzzing/targets/fetch.sh fetch them)
+frida-venv/
+android/apks/
+android/tools/
+fuzzing/targets/libming/
+fuzzing/targets/download/
+
+# Generated from the APKs while following the walkthroughs
+android/notes/*/decompiled/
+android/notes/*/lib/
+android/notes/emulator.log
+
+# Build output
+exploit-dev/levels/level[0-9]
+exploit-dev/levels/flags/
+exploit-dev/levels/core
+exploit-dev/levels/core.*
+exploit-dev/levels/pat
+
+# Fuzzing output
+fuzzing/campaigns/*/out/
+fuzzing/campaigns/*/fuzz.log
+
+.DS_Store
+__pycache__/
+*.pyc

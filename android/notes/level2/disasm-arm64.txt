@@ -1,0 +1,148 @@
+# libfoo.so (arm64-v8a) — llvm-objdump from the NDK
+
+## JNI exports
+0000000000000dac T Java_sg_vantagepoint_uncrackable2_CodeCheck_bar
+0000000000000d8c T Java_sg_vantagepoint_uncrackable2_MainActivity_init
+
+## Java_..._CodeCheck_bar
+     dac:      	sub	sp, sp, #0x50
+     db0:      	stp	x22, x21, [sp, #0x20]
+     db4:      	stp	x20, x19, [sp, #0x30]
+     db8:      	stp	x29, x30, [sp, #0x40]
+     dbc:      	add	x29, sp, #0x40
+     dc0:      	mrs	x22, TPIDR_EL0
+     dc4:      	ldr	x8, [x22, #0x28]
+     dc8:      	mov	x19, x2
+     dcc:      	mov	x20, x0
+     dd0:      	mov	w0, wzr
+     dd4:      	str	x8, [sp, #0x18]
+     dd8:      	adrp	x8, 0x13000
+     ddc:      	ldrb	w8, [x8, #0xc]
+     de0:      	cmp	w8, #0x1
+     de4:      	b.ne	0xe68 <Java_sg_vantagepoint_uncrackable2_CodeCheck_bar+0xbc>
+     de8:      	adrp	x8, 0x0
+     dec:      	ldr	q0, [x8, #0xea0]
+     df0:      	mov	w8, #0x6568             // =25960
+     df4:      	movk	w8, #0x6620, lsl #16
+     df8:      	mov	w9, #0x7369             // =29545
+     dfc:      	mov	w10, #0x68              // =104
+     e00:      	stp	xzr, xzr, [sp]
+     e04:      	str	xzr, [sp, #0x10]
+     e08:      	str	q0, [sp]
+     e0c:      	str	w8, [sp, #0x10]
+     e10:      	strh	w9, [sp, #0x14]
+     e14:      	strb	w10, [sp, #0x16]
+     e18:      	ldr	x8, [x20]
+     e1c:      	mov	x0, x20
+     e20:      	mov	x1, x19
+     e24:      	mov	x2, xzr
+     e28:      	ldr	x8, [x8, #0x5c0]
+     e2c:      	blr	x8
+     e30:      	ldr	x8, [x20]
+     e34:      	mov	x21, x0
+     e38:      	mov	x0, x20
+     e3c:      	mov	x1, x19
+     e40:      	ldr	x8, [x8, #0x558]
+     e44:      	blr	x8
+     e48:      	cmp	w0, #0x17
+     e4c:      	b.ne	0xe64 <Java_sg_vantagepoint_uncrackable2_CodeCheck_bar+0xb8>
+     e50:      	mov	x1, sp
+     e54:      	mov	w2, #0x17               // =23
+     e58:      	mov	x0, x21
+     e5c:      	bl	0x820 <strncmp@plt>
+     e60:      	cbz	w0, 0xe8c <Java_sg_vantagepoint_uncrackable2_CodeCheck_bar+0xe0>
+     e64:      	mov	w0, wzr
+     e68:      	ldr	x8, [x22, #0x28]
+     e6c:      	ldr	x9, [sp, #0x18]
+     e70:      	cmp	x8, x9
+     e74:      	b.ne	0xe94 <Java_sg_vantagepoint_uncrackable2_CodeCheck_bar+0xe8>
+     e78:      	ldp	x29, x30, [sp, #0x40]
+     e7c:      	ldp	x20, x19, [sp, #0x30]
+     e80:      	ldp	x22, x21, [sp, #0x20]
+     e84:      	add	sp, sp, #0x50
+     e88:      	ret
+     e8c:      	orr	w0, wzr, #0x1
+     e90:      	b	0xe68 <Java_sg_vantagepoint_uncrackable2_CodeCheck_bar+0xbc>
+     e94:      	bl	0x840 <__stack_chk_fail@plt>
+
+## Java_..._MainActivity_init
+     d8c:      	stp	x29, x30, [sp, #-0x10]!
+     d90:      	mov	x29, sp
+     d94:      	bl	0x918 <.text+0x78>
+     d98:      	adrp	x8, 0x13000
+     d9c:      	orr	w9, wzr, #0x1
+     da0:      	strb	w9, [x8, #0xc]
+     da4:      	ldp	x29, x30, [sp], #0x10
+     da8:      	ret
+
+## anti-debug routine (0x918) and parent watcher thread (0x8dc)
+     8dc:      	sub	sp, sp, #0x20
+     8e0:      	stp	x29, x30, [sp, #0x10]
+     8e4:      	add	x29, sp, #0x10
+     8e8:      	adrp	x8, 0x13000
+     8ec:      	ldr	w0, [x8, #0x8]
+     8f0:      	sub	x1, x29, #0x4
+     8f4:      	mov	w2, wzr
+     8f8:      	bl	0x870 <waitpid@plt>
+     8fc:      	ldur	w8, [x29, #-0x4]
+     900:      	cmp	w8, #0xb
+     904:      	b.ne	0x910 <.text+0x70>
+     908:      	mov	x0, xzr
+     90c:      	bl	0x880 <pthread_exit@plt>
+     910:      	mov	w0, wzr
+     914:      	bl	0x830 <_exit@plt>
+     918:      	sub	sp, sp, #0x30
+     91c:      	stp	x20, x19, [sp, #0x10]
+     920:      	stp	x29, x30, [sp, #0x20]
+     924:      	add	x29, sp, #0x20
+     928:      	mrs	x20, TPIDR_EL0
+     92c:      	ldr	x8, [x20, #0x28]
+     930:      	str	x8, [sp, #0x8]
+     934:      	bl	0x850 <fork@plt>
+     938:      	adrp	x8, 0x13000
+     93c:      	str	w0, [x8, #0x8]
+     940:      	cbz	w0, 0x960 <.text+0xc0>
+     944:      	adrp	x2, 0x0
+     948:      	add	x2, x2, #0x8dc
+     94c:      	mov	x0, sp
+     950:      	mov	x1, xzr
+     954:      	mov	x3, xzr
+     958:      	bl	0x7f0 <pthread_create@plt>
+     95c:      	b	0x9d0 <.text+0x130>
+     960:      	bl	0x860 <getppid@plt>
+     964:      	mov	w19, w0
+     968:      	orr	w0, wzr, #0x10
+     96c:      	mov	w1, w19
+     970:      	mov	x2, xzr
+     974:      	mov	x3, xzr
+     978:      	bl	0x810 <ptrace@plt>
+     97c:      	cbnz	x0, 0x9d0 <.text+0x130>
+     980:      	mov	x1, sp
+     984:      	mov	w0, w19
+     988:      	mov	w2, wzr
+     98c:      	bl	0x870 <waitpid@plt>
+     990:      	orr	w0, wzr, #0x7
+     994:      	mov	w1, w19
+     998:      	mov	x2, xzr
+     99c:      	mov	x3, xzr
+     9a0:      	bl	0x810 <ptrace@plt>
+     9a4:      	mov	x1, sp
+     9a8:      	mov	w0, w19
+     9ac:      	mov	w2, wzr
+     9b0:      	bl	0x870 <waitpid@plt>
+     9b4:      	cbz	w0, 0x9d0 <.text+0x130>
+     9b8:      	ldr	w8, [sp]
+     9bc:      	mvn	w8, w8
+     9c0:      	tst	w8, #0x7f
+     9c4:      	b.eq	0x990 <.text+0xf0>
+     9c8:      	mov	w0, wzr
+     9cc:      	bl	0x830 <_exit@plt>
+     9d0:      	ldr	x8, [x20, #0x28]
+     9d4:      	ldr	x9, [sp, #0x8]
+     9d8:      	cmp	x8, x9
+     9dc:      	b.ne	0x9f0 <.text+0x150>
+     9e0:      	ldp	x29, x30, [sp, #0x20]
+     9e4:      	ldp	x20, x19, [sp, #0x10]
+     9e8:      	add	sp, sp, #0x30
+     9ec:      	ret
+     9f0:      	bl	0x840 <__stack_chk_fail@plt>

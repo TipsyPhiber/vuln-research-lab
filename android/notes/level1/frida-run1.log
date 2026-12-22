@@ -1,0 +1,11 @@
+Spawned `owasp.mstg.uncrackable1`. Resuming main thread!
+[*] hooks installed
+[root] c.a() real=false  -> returning false
+[root] c.b() real=false  -> returning false
+[root] c.c() real=false  -> returning false
+[aes]  key        = 8d127684cbc37c17616d806cf50473cc
+[aes]  ciphertext = e5426215cb5b9a06c3a0b5e6a4bd769a49e8f074f82eff1d95ab7c17147618e7
+[aes]  plaintext  = "I want to believe"
+[aes]  key        = 8d127684cbc37c17616d806cf50473cc
+[aes]  ciphertext = e5426215cb5b9a06c3a0b5e6a4bd769a49e8f074f82eff1d95ab7c17147618e7
+[aes]  plaintext  = "I want to believe"

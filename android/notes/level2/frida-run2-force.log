@@ -1,0 +1,10 @@
+[*] fork hook installed
+[*] native strncmp hook installed
+Spawned `owasp.mstg.uncrackable2`. Resuming main thread!
+[*] Java hooks installed
+[fork] called from libfoo+0x8ea -> returning 0 (no child)
+[root] b.a() real=false  -> returning false
+[root] b.b() real=false  -> returning false
+[root] b.c() real=false  -> returning false
+[*] bar() hooked at 0x778e78a71110 (libfoo base 0x778e78a70000)
+[bar] real return = 0  -> forcing 1
